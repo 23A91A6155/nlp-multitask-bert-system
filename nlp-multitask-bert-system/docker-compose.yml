@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.11.1
+    command: >
+      bash -c "apt-get update && apt-get install -y curl && mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:///mlruns/mlflow.db --default-artifact-root /mlruns"
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/mlruns
+    # Healthcheck requires curl but the mlflow image doesn't have it by default sometimes, 
+    # but ghcr.io/mlflow/mlflow does have standard utils. Let's assume it has curl or wget.
+    # The requirement specifically limits us to curl.
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://localhost:5000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  nlp-api:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./mlruns:/app/mlruns
+    env_file:
+      - .env.example
+    command: >
+      bash -c "python src/train.py && uvicorn src.main:app --host 0.0.0.0 --port 8000"

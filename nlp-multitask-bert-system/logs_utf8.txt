@@ -1,0 +1,50 @@
+﻿nlp-api-1  | Exporting ONNX model...
+nlp-api-1  | ============== Diagnostic Run torch.onnx.export version 2.0.1+cpu ==============
+nlp-api-1  | verbose: False, log level: Level.ERROR
+nlp-api-1  | ======================= 0 NONE 0 NOTE 0 WARNING 0 ERROR ========================
+nlp-api-1  | 
+nlp-api-1  | Training run completed and logged to MLflow.
+nlp-api-1  | Traceback (most recent call last):
+nlp-api-1  |   File "/usr/local/bin/uvicorn", line 8, in <module>
+nlp-api-1  |     sys.exit(main())
+nlp-api-1  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1485, in __call__
+nlp-api-1  |     return self.main(*args, **kwargs)
+nlp-api-1  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1406, in main
+nlp-api-1  |     rv = self.invoke(ctx)
+nlp-api-1  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 1269, in invoke
+nlp-api-1  |     return ctx.invoke(self.callback, **ctx.params)
+nlp-api-1  |   File "/usr/local/lib/python3.10/site-packages/click/core.py", line 824, in invoke
+nlp-api-1  |     return callback(*args, **kwargs)
+nlp-api-1  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+nlp-api-1  |     run(
+nlp-api-1  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+nlp-api-1  |     server.run()
+nlp-api-1  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+nlp-api-1  |     return asyncio.run(self.serve(sockets=sockets))
+nlp-api-1  |   File "/usr/local/lib/python3.10/asyncio/runners.py", line 44, in run
+nlp-api-1  |     return loop.run_until_complete(main)
+nlp-api-1  |   File "/usr/local/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+nlp-api-1  |     return future.result()
+nlp-api-1  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+nlp-api-1  |     config.load()
+nlp-api-1  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+nlp-api-1  |     self.loaded_app = import_from_string(self.app)
+nlp-api-1  |   File "/usr/local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+nlp-api-1  |     module = importlib.import_module(module_str)
+nlp-api-1  |   File "/usr/local/lib/python3.10/importlib/__init__.py", line 126, in import_module
+nlp-api-1  |     return _bootstrap._gcd_import(name[level:], package, level)
+nlp-api-1  |   File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+nlp-api-1  |   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+nlp-api-1  |   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+nlp-api-1  |   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+nlp-api-1  |   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+nlp-api-1  |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+nlp-api-1  |   File "/app/src/main.py", line 6, in <module>
+nlp-api-1  |     import onnxruntime as ort
+nlp-api-1  |   File "/usr/local/lib/python3.10/site-packages/onnxruntime/__init__.py", line 55, in <module>
+nlp-api-1  |     raise import_capi_exception
+nlp-api-1  |   File "/usr/local/lib/python3.10/site-packages/onnxruntime/__init__.py", line 23, in <module>
+nlp-api-1  |     from onnxruntime.capi._pybind_state import ExecutionMode  # noqa: F401
+nlp-api-1  |   File "/usr/local/lib/python3.10/site-packages/onnxruntime/capi/_pybind_state.py", line 33, in <module>
+nlp-api-1  |     from .onnxruntime_pybind11_state import *  # noqa
+nlp-api-1  | ImportError: /usr/local/lib/python3.10/site-packages/onnxruntime/capi/onnxruntime_pybind11_state.cpython-310-x86_64-linux-gnu.so: cannot enable executable stack as shared object requires: Invalid argument
